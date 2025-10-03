@@ -1,0 +1,1 @@
+# prototipe_smart_mirror
