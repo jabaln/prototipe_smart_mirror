@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Prototipe Smart Health Mirror</title>
+    <link rel="stylesheet" href="mirror.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Desain Prototipe Smart Health Mirror</h1>
+            <p>PKM-KC: Sistem Monitoring Kesehatan Terintegrasi</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('front')">Tampak Depan</button>
+            <button class="tab-btn" onclick="showTab('side')">Tampak Samping</button>
+            <button class="tab-btn" onclick="showTab('system')">Diagram Sistem</button>
+        </div>
+
+        <!-- Front View -->
+        <div id="front" class="tab-content active">
+            <h2>Tampak Depan</h2>
+            <div class="front-view">
+                <div class="mirror-container">
+                    <div class="mirror">
+                        <div class="camera">
+                            <div class="camera-module">
+                                <div class="camera-lens"></div>
+                            </div>
+                            <div class="camera-label">ESP32-CAM</div>
+                        </div>
+
+                        <div class="display-area">
+                            <div class="health-grid">
+                                <div class="health-card">
+                                    <div class="health-icon">⚖️</div>
+                                    <div class="health-value">68.5</div>
+                                    <div class="health-unit">kg</div>
+                                </div>
+                                <div class="health-card">
+                                    <div class="health-icon">📏</div>
+                                    <div class="health-value">172</div>
+                                    <div class="health-unit">cm</div>
+                                </div>
+                                <div class="health-card">
+                                    <div class="health-icon">❤️</div>
+                                    <div class="health-value">75</div>
+                                    <div class="health-unit">bpm</div>
+                                </div>
+                                <div class="health-card">
+                                    <div class="health-icon">🫁</div>
+                                    <div class="health-value">98</div>
+                                    <div class="health-unit">SpO2%</div>
+                                </div>
+                            </div>
+                            <div class="bmi-card">
+                                <strong>BMI: 23.1 (Normal)</strong>
+                            </div>
+                        </div>
+
+                        <div class="heart-sensor">
+                            <div class="heart-circle">
+                                <div class="heart-icon">❤️</div>
+                            </div>
+                            <div class="camera-label">Touch Sensor</div>
+                        </div>
+
+                        <div class="wifi-indicator">📶</div>
+                    </div>
+
+                    <div class="platform">Platform Sensor Berat (Load Cell)</div>
+
+                    <div class="height-sensor">
+                        <div class="height-bar">
+                            <div class="height-label">Sensor Ultrasonik</div>
+                        </div>
+                        <div class="camera-label" style="margin-top: 10px;">Tinggi Badan</div>
+                    </div>
+                </div>
+
+                <div class="dimensions">
+                    <h3>Dimensi</h3>
+                    <div class="dimension-item">
+                        <span>Tinggi Cermin:</span>
+                        <span class="dimension-value">150 cm</span>
+                    </div>
+                    <div class="dimension-item">
+                        <span>Lebar Cermin:</span>
+                        <span class="dimension-value">60 cm</span>
+                    </div>
+                    <div class="dimension-item">
+                        <span>Kedalaman Frame:</span>
+                        <span class="dimension-value">8 cm</span>
+                    </div>
+                    <div class="dimension-item">
+                        <span>Platform Base:</span>
+                        <span class="dimension-value">50x40 cm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side View -->
+        <div id="side" class="tab-content">
+            <h2>Tampak Samping</h2>
+            <div class="side-view">
+                <div>
+                    <div class="side-profile">
+                        <div class="frame-back">
+                            <div class="component-box">ESP32-CAM</div>
+                            <div class="component-box purple">Display LCD</div>
+                            <div class="component-box green">Raspberry Pi</div>
+                            <div class="component-box red">ESP32</div>
+                            <div class="component-box yellow">Power Supply</div>
+                            <div class="depth-label">8 cm</div>
+                        </div>
+                        <div class="mirror-glass">
+                            <div class="glass-label">Kaca Satu Arah</div>
+                        </div>
+                    </div>
+                    <div class="side-platform">
+                        <div class="side-platform-label">Platform + Load Cell</div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <h3>Komponen Internal</h3>
+                    <div class="legend-item">
+                        <div class="legend-color blue"></div>
+                        <span>ESP32-CAM Module</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color purple"></div>
+                        <span>Display LCD/Monitor</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color green"></div>
+                        <span>Raspberry Pi (Opsional)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color red"></div>
+                        <span>ESP32 Main Controller</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color yellow"></div>
+                        <span>Power Supply Unit</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color glass"></div>
+                        <span>Two-Way Mirror Glass</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Diagram -->
+        <div id="system" class="tab-content">
+            <h2>Diagram Sistem & Alur Kerja</h2>
+            <div class="system-diagram">
+                <div class="layer blue">
+                    <h3>Layer 1: Sensor Input</h3>
+                    <div class="layer-grid four">
+                        <div class="layer-card">
+                            <div class="layer-icon">📷</div>
+                            <h4>ESP32-CAM</h4>
+                            <p>Deteksi Wajah</p>
+                        </div>
+                        <div class="layer-card">
+                            <div class="layer-icon">❤️</div>
+                            <h4>MAX30102</h4>
+                            <p>Heart Rate & SpO2</p>
+                        </div>
+                        <div class="layer-card">
+                            <div class="layer-icon">⚖️</div>
+                            <h4>Load Cell</h4>
+                            <p>Berat Badan</p>
+                        </div>
+                        <div class="layer-card">
+                            <div class="layer-icon">📏</div>
+                            <h4>HC-SR04</h4>
+                            <p>Tinggi Badan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow-down"></div>
+
+                <div class="layer purple">
+                    <h3>Layer 2: Pemrosesan Data</h3>
+                    <div class="layer-grid two">
+                        <div class="layer-card">
+                            <h4>ESP32 Main Controller</h4>
+                            <ul>
+                                <li>• Komunikasi I2C/SPI</li>
+                                <li>• Kalibrasi Sensor</li>
+                                <li>• Data Processing</li>
+                            </ul>
+                        </div>
+                        <div class="layer-card">
+                            <h4>Raspberry Pi (Optional)</h4>
+                            <ul>
+                                <li>• Face Recognition</li>
+                                <li>• BMI Calculation</li>
+                                <li>• Database Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow-down"></div>
+
+                <div class="layer green">
+                    <h3>Layer 3: Output & Display</h3>
+                    <div class="layer-grid three">
+                        <div class="layer-card">
+                            <div class="layer-icon">📊</div>
+                            <h4>Display Real-time</h4>
+                            <p>Data Kesehatan</p>
+                        </div>
+                        <div class="layer-card">
+                            <div class="layer-icon">📶</div>
+                            <h4>Cloud Sync</h4>
+                            <p>Database Storage</p>
+                        </div>
+                        <div class="layer-card">
+                            <div class="layer-icon">💡</div>
+                            <h4>Rekomendasi</h4>
+                            <p>Health Advisory</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specs">
+                    <h3>Spesifikasi Teknis</h3>
+                    <div class="specs-grid">
+                        <div class="spec-section">
+                            <h4>Konektivitas:</h4>
+                            <ul>
+                                <li>• WiFi 802.11 b/g/n</li>
+                                <li>• Bluetooth 4.2 (Optional)</li>
+                                <li>• Serial UART Communication</li>
+                            </ul>
+                        </div>
+                        <div class="spec-section">
+                            <h4>Power Supply:</h4>
+                            <ul>
+                                <li>• Input: AC 220V</li>
+                                <li>• Output: DC 5V/3A, 12V/2A</li>
+                                <li>• Konsumsi: ~20-30W</li>
+                            </ul>
+                        </div>
+                        <div class="spec-section">
+                            <h4>Akurasi Sensor:</h4>
+                            <ul>
+                                <li>• Berat: ±0.1 kg</li>
+                                <li>• Tinggi: ±0.5 cm</li>
+                                <li>• Heart Rate: ±2 bpm</li>
+                                <li>• SpO2: ±2%</li>
+                            </ul>
+                        </div>
+                        <div class="spec-section">
+                            <h4>Software:</h4>
+                            <ul>
+                                <li>• Arduino IDE / ESP-IDF</li>
+                                <li>• Python (Raspberry Pi)</li>
+                                <li>• Web Interface (HTML/CSS/JS)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Summary -->
+        <div class="features">
+            <h2>Fitur Utama Prototipe</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-emoji">⚡</div>
+                    <h4>Real-time Monitoring</h4>
+                    <p>Data kesehatan langsung</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">📊</div>
+                    <h4>Riwayat Data</h4>
+                    <p>Tracking kesehatan harian</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">🎯</div>
+                    <h4>BMI Calculator</h4>
+                    <p>Otomatis menghitung BMI</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">💡</div>
+                    <h4>Smart Advisory</h4>
+                    <p>Rekomendasi kesehatan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="mirror.js"></script>
+</body>
+</html>
